@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import Link from 'next/link';
 import './globals.css';
@@ -26,10 +25,17 @@ export default function RootLayout({
   return (
     <html
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className='min-h-full'>
-        <aside>
-          <nav className='fixed left-0 top-0 h-full w-24 bg-white shadow-lg flex flex-col gap-1 p-2'>
+      <body
+        className='min-h-full [--app-nav-width:6rem]'
+        suppressHydrationWarning
+      >
+        <aside
+          className='fixed inset-y-0 left-0 z-50 bg-white shadow-lg'
+          style={{ width: 'var(--app-nav-width)' }}
+        >
+          <nav className='flex h-full flex-col gap-1 p-2'>
             <Link
               href='/'
               className='border border-gray-300 p-1 rounded text-xs text-center hover:bg-[#6dc3a6] hover:scale-105 transition-all'
@@ -56,7 +62,13 @@ export default function RootLayout({
             </Link>
           </nav>
         </aside>
-        <main className='pl-28'>{children}</main>
+
+        <main
+          className='relative z-0 min-w-0'
+          style={{ marginLeft: 'var(--app-nav-width)' }}
+        >
+          {children}
+        </main>
       </body>
     </html>
   );
