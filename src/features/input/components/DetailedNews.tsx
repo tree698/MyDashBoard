@@ -124,7 +124,7 @@ export default function DetailedNews({ news, onBack }: DetailedNewsProps) {
         />
       </div>
 
-      {/* <div className='mb-3'>
+      <div className='mb-3'>
         <div className='flex items-center'>
           <label className='text-red-400 font-bold mr-2'>✓ 분류:</label>
           <button
@@ -140,7 +140,7 @@ export default function DetailedNews({ news, onBack }: DetailedNewsProps) {
           value={details.classification}
           onChange={(e) => handleInputChange('classification', e.target.value)}
         />
-      </div> */}
+      </div>
 
       <div className='mb-3'>
         <div className='flex items-center'>
