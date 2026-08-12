@@ -18,6 +18,17 @@ interface DetailedNewsProps {
 
 type DetailField = keyof NewsArticleDetails;
 
+const CLASSIFICATION_OPTIONS = [
+  '정치·행정·사법',
+  '경제·금융·증시',
+  '부동산·주택·세제',
+  '산업·기업·반도체·AI',
+  '교육·노동·복지·사회',
+  '국제·외교·안보·국방',
+  '기후·환경·에너지',
+  '문화·생활·기타',
+] as const;
+
 export default function DetailedNews({ news, onBack }: DetailedNewsProps) {
   const [details, setDetails] = useState<NewsArticleDetails>({
     summary: '',
@@ -61,9 +72,6 @@ export default function DetailedNews({ news, onBack }: DetailedNewsProps) {
         case 'memo':
           await updateArticleMemo(news.id, details.memo);
           break;
-        case 'classification':
-          await updateArticleClassification(news.id, details.classification);
-          break;
         case 'background':
           await updateArticleBackground(news.id, details.background);
           break;
@@ -72,6 +80,19 @@ export default function DetailedNews({ news, onBack }: DetailedNewsProps) {
       }
       alert('업데이트 완료');
     } catch (error) {
+      console.error('Update failed:', error);
+    }
+  };
+
+  const handleClassificationChange = async (classification: string): Promise<void> => {
+    const previousClassification = details.classification;
+    handleInputChange('classification', classification);
+
+    try {
+      await updateArticleClassification(news.id, classification);
+      alert('업데이트 완료');
+    } catch (error) {
+      handleInputChange('classification', previousClassification);
       console.error('Update failed:', error);
     }
   };
@@ -125,21 +146,25 @@ export default function DetailedNews({ news, onBack }: DetailedNewsProps) {
       </div>
 
       <div className='mb-3'>
-        <div className='flex items-center'>
-          <label className='text-red-400 font-bold mr-2'>✓ 분류:</label>
-          <button
-            onClick={() => handleUpdate('classification')}
-            className='bg-slate-100 text-sm px-2 py-1 rounded hover:scale-105 hover:bg-red-200 transition-all duration-300 ease-in-out'
-          >
-            수정
-          </button>
-        </div>
-        <input
+        <label
+          htmlFor='news-classification'
+          className='block text-red-400 font-bold'
+        >
+          ✓ 분류:
+        </label>
+        <select
+          id='news-classification'
           className='border p-2 w-full rounded outline-none mt-1'
-          type='text'
           value={details.classification}
-          onChange={(e) => handleInputChange('classification', e.target.value)}
-        />
+          onChange={(e) => void handleClassificationChange(e.target.value)}
+        >
+          <option value=''></option>
+          {CLASSIFICATION_OPTIONS.map((classification) => (
+            <option key={classification} value={classification}>
+              {classification}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div className='mb-3'>
